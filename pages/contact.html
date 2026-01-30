@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ｜ほぐし処・まどろみ</title>
+    <style>
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            font-family: "Sawarabi Mincho", serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* 共通ナビゲーション */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4f5d44;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 2px 5px;
+            background: #fff;
+        }
+
+        #searchBox {
+            border: none;
+            padding: 5px;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .search-submit {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4f5d44;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #4f5d44;
+            letter-spacing: 0.2rem;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #e0ddd5;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #4f5d44;
+        }
+
+        .required {
+            color: #a00;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea { height: 150px; }
+
+        .btn-submit {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 15px 60px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="../index.html">トップ</a>
+            <a href="menu.html">メニュー / 料金</a>
+            <a href="staff.html">セラピスト紹介</a>
+            <a href="recruit.html">採用情報</a>
+            <a href="contact.html">お問い合わせ</a>
+        </div>
+        
+        <form class="search-container" onsubmit="
+    let val = this.q.value.replace(/\s+/g, '');
+    const publicPages = ['menu', 'staff', 'recruit', 'contact'];
+    
+    if (val === '上村美月') {
+        location.href = 'mizuki_details.html'; // 同じ階層
+    } else if (publicPages.includes(val)) {
+        location.href = val + '.html';
+    } else {
+        location.href = '../' + val + '.html';
+    }
+    return false;
+">
+            <input type="text" name="q" id="searchBox" placeholder="サイト内検索" required>
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>CONTACT</h1>
+            <p>ご予約・お問い合わせ</p>
+        </header>
+
+        <form class="contact-form">
+            <div class="form-group">
+                <label>お名前<span class="required">必須</span></label>
+                <input type="text" placeholder="例：山田 太郎" required>
+            </div>
+            <div class="form-group">
+                <label>メールアドレス<span class="required">必須</span></label>
+                <input type="email" placeholder="example@mail.com" required>
+            </div>
+            <div class="form-group">
+                <label>お問い合わせ内容<span class="required">必須</span></label>
+                <textarea required></textarea>
+            </div>
+            <button type="button" class="btn-submit" onclick="alert('現在はWebでのお問い合わせを停止しております。')">内容を確認して送信</button>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <p>ほぐし処・まどろみ</p>
+        <p>&copy; 2026 ほぐし処・まどろみ</p>
+    </footer>
+
+</body>
+</html>

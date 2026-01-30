@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文状況リスト｜ほぐし処・まどろみ</title>
+    <style>
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            font-family: "Sawarabi Mincho", serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* 共通ナビゲーション */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4f5d44;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 2px 5px;
+            background: #fff;
+        }
+
+        #searchBox {
+            border: none;
+            padding: 5px;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .search-submit {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4f5d44;
+            font-size: 0.9rem;
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .list-container {
+            background-color: #fff;
+            padding: 40px;
+            border: 1px solid #e0ddd5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .header-area {
+            border-bottom: 2px solid #4f5d44;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #4f5d44;
+            margin: 0;
+            letter-spacing: 0.2rem;
+        }
+
+        /* 文字線による表スタイル */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .order-table th {
+            background-color: #f0ede6;
+            color: #4f5d44;
+            border: 1px solid #ccc;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .order-table td {
+            border: 1px solid #ccc;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .status-editing {
+            color: #888;
+            font-style: italic;
+        }
+
+        .footer-brand {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">トップ</a>
+            <a href="pages/menu.html">メニュー / 料金</a>
+            <a href="pages/staff_after.html">セラピスト紹介</a>
+            <a href="pages/recruit.html">採用情報</a>
+            <a href="pages/contact.html">お問い合わせ</a>
+        </div>
+        
+        <form class="search-container" onsubmit="
+            let val = this.q.value.replace(/\s+/g, '');
+            if (val === '上村美月') { location.href = 'pages/mizuki_details.html'; }
+            else { location.href = val + '.html'; }
+            return false;">
+            <input type="text" name="q" id="searchBox" placeholder="サイト内検索" required>
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="list-container">
+            <div class="header-area">
+                <h1>現行オーダー個体・確保状況リスト</h1>
+            </div>
+
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>注文番号</th>
+                        <th>名前（仮称）</th>
+                        <th>年齢</th>
+                        <th>性別</th>
+                        <th>処置</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>HM-Q0401</td><td>サトウ ユウジ</td><td>34</td><td>男</td><td class="status-editing">提供済。廃棄</td></tr>
+                    <tr><td>HM-Q0402</td><td>タナカ ミサキ</td><td>22</td><td>女</td><td class="status-editing">提供済。廃棄</td></tr>
+                    <tr><td>HM-Q0403</td><td>スズキ ケイタ</td><td>28</td><td>男</td><td class="status-editing">提供済。廃棄</td></tr>
+                    <tr><td>HM-Q0404</td><td>イトウ ナナ</td><td>19</td><td>女</td><td class="status-editing">提供済。廃棄</td></tr>
+                    <tr><td>HM-Q0405</td><td>ワタナベ リョウ</td><td>41</td><td>男</td><td class="status-editing">処置中</td></tr>
+                    <tr><td>HM-Q0406</td><td>コバヤシ アイ</td><td>25</td><td>女</td><td class="status-editing">確保済</td></tr>
+                    <tr><td>HM-Q0407</td><td>ナカムラ ダイキ</td><td>31</td><td>男</td><td class="status-editing">処置中に死亡。廃棄</td></tr>
+                    <tr><td>HM-Q0408</td><td>カトウ ハルカ</td><td>20</td><td>女</td><td class="status-editing">未適合。廃棄</td></tr>
+                    <tr><td>HM-Q0409</td><td>ヨシダ シンジ</td><td>45</td><td>男</td><td class="status-editing">処置中に死亡。廃棄</td></tr>
+                    <tr><td>HM-Q0411</td><td>ウエムラ ミツキ</td><td>27</td><td>女</td><td class="status-editing">逃走後確保。処置中</td></tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <footer class="footer-brand">
+        <p>ほぐし処・まどろみ</p>
+        <p>&copy; 2026 ほぐし処・まどろみ</p>
+    </footer>
+
+</body>
+</html>

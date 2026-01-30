@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メニュー・料金｜ほぐし処・まどろみ</title>
+    <style>
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            font-family: "Sawarabi Mincho", serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* 共通ナビゲーション */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4f5d44;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 2px 5px;
+            background: #fff;
+        }
+
+        #searchBox {
+            border: none;
+            padding: 5px;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .search-submit {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4f5d44;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #4f5d44;
+            border-bottom: 1px solid #4f5d44;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* 料金表スタイル */
+        .menu-list {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 80px;
+            background: #fff;
+        }
+
+        .menu-list tr { border-bottom: 1px solid #e0ddd5; }
+        .menu-list td { padding: 25px 15px; vertical-align: top; }
+
+        .menu-name { font-weight: bold; font-size: 1.05rem; width: 70%; }
+        .menu-price { text-align: right; font-weight: bold; font-size: 1.1rem; color: #4f5d44; }
+
+        .special-row { background-color: #f0ede6; }
+
+        /* コース詳細スタイル */
+        .course-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 40px;
+        }
+
+        .course-detail:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .course-image {
+            width: 45%;
+            aspect-ratio: 4 / 3;
+            background-color: #e0ddd5;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .course-text {
+            width: 55%;
+        }
+
+        .course-text h3 {
+            color: #4f5d44;
+            margin-top: 0;
+            border-left: 4px solid #4f5d44;
+            padding-left: 15px;
+        }
+
+        .footer {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .course-detail, .course-detail:nth-child(even) { flex-direction: column; }
+            .course-image, .course-text { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="../index.html">トップ</a>
+            <a href="menu.html">メニュー / 料金</a>
+            <a href="staff.html">セラピスト紹介</a>
+            <a href="recruit.html">採用情報</a>
+            <a href="contact.html">お問い合わせ</a>
+        </div>
+        <form class="search-container" onsubmit="
+    let val = this.q.value.replace(/\s+/g, '');
+    const publicPages = ['menu', 'staff', 'recruit', 'contact'];
+    
+    if (val === '上村美月') {
+        location.href = 'mizuki_details.html'; // 同じ階層
+    } else if (publicPages.includes(val)) {
+        location.href = val + '.html';
+    } else {
+        location.href = '../' + val + '.html';
+    }
+    return false;
+">
+            <input type="text" name="q" id="searchBox" placeholder="サイト内検索" required>
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+    </nav>
+
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 1.8rem; color: #4f5d44; letter-spacing: 0.2rem;">MENU</h1>
+            <p>心身を解きほぐす、至福のひととき</p>
+        </header>
+
+        <section>
+            <h2>料金表</h2>
+            <table class="menu-list">
+                <tr>
+                    <td class="menu-name">休息のひととき（30分）</td>
+                    <td class="menu-price">4,200円</td>
+                </tr>
+                <tr>
+                    <td class="menu-name">深層まどろみ全身（60分）</td>
+                    <td class="menu-price">7,500円</td>
+                </tr>
+                <tr>
+                    <td class="menu-name">無への回帰・極上（120分）</td>
+                    <td class="menu-price">14,800円</td>
+                </tr>
+                <tr class="special-row">
+                    <td class="menu-name">特別施術</td>
+                    <td class="menu-price">要相談</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>コースのご紹介</h2>
+
+            <div class="course-detail">
+                <div class="course-image">
+                    <img src="../images/course_short.jpg" alt="休息のひととき">
+                </div>
+                <div class="course-text">
+                    <h3>休息のひととき</h3>
+                    <p>お忙しい合間でも、確かな癒やしを。首や肩のコリ、あるいは足のむくみなど、お客様が今最も辛いと感じている箇所をピンポイントでケアいたします。短時間ながら、施術後は驚くほど体が軽くなるのを実感いただけます。</p>
+                </div>
+            </div>
+
+            <div class="course-detail">
+                <div class="course-image">
+                    <img src="../images/course_standard.jpg" alt="深層まどろみ全身">
+                </div>
+                <div class="course-text">
+                    <h3>深層まどろみ全身</h3>
+                    <p>当店のスタンダードな全身揉みほぐしです。東洋の伝統的な技法に解剖学的アプローチを加え、筋肉の深層部まで丁寧にアプローチ。全身の血流を整え、自律神経のバランスを健やかな状態へと導きます。</p>
+                </div>
+            </div>
+
+            <div class="course-detail">
+                <div class="course-image">
+                    <img src="../images/course_premium.jpg" alt="無への回帰・極上">
+                </div>
+                <div class="course-text">
+                    <h3>無への回帰・極上</h3>
+                    <p>全身の揉みほぐしに加え、ヘッドケアや足裏リフレクソロジーを組み合わせた至高のフルコース。長時間の施術により、脳が深いリラックス状態に入り、文字通り自分自身の存在を忘れるような「無」の境地を体験いただけます。</p>
+                </div>
+            </div>
+
+            <div class="course-detail" style="background-color: #f2efea; padding: 20px; border: 1px double #4f5d44;">
+                <div class="course-image" style="background-color: #333; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: #666; font-size: 0.8rem;">IMAGE NOT AVAILABLE</span>
+                </div>
+                <div class="course-text">
+                    <h3 style="color: #4f5d44;">特別施術</h3>
+                    <p>通常メニューでは到達できない、根本的な解決を望まれる方へ。お客様お一人おひとりのオーダーに合わせた「救済」をお届けいたします。お悩みをお聞かせください。当処が責任を持って、あなたをあるべき姿へと導きます。</p>
+                    <p style="color: #a00; font-weight: bold; margin-top: 15px;">※現在は受付を中止しております。</p>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>ほぐし処・まどろみ</p>
+        <p>&copy; 2026 ほぐし処・まどろみ</p>
+    </footer>
+
+</body>
+</html>

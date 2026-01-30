@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>セラピスト紹介｜ほぐし処・まどろみ</title>
+    <style>
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            font-family: "Sawarabi Mincho", serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* 共通ナビゲーション */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4f5d44;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 2px 5px;
+            background: #fff;
+        }
+
+        #searchBox {
+            border: none;
+            padding: 5px;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .search-submit {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4f5d44;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #4f5d44;
+            letter-spacing: 0.3rem;
+        }
+
+        .staff-item {
+            display: flex;
+            background: #fff;
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 1px solid #e0ddd5;
+            gap: 30px;
+        }
+
+        .staff-photo-container {
+            width: 200px;
+            height: 250px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .staff-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .staff-info h2 {
+            font-size: 1.5rem;
+            color: #4f5d44;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .staff-detail-box {
+            background-color: #f0ede6;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        .label {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 2px 10px;
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+
+        .footer {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .staff-item { flex-direction: column; align-items: center; }
+            .staff-photo-container { width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="../index.html">トップ</a>
+            <a href="menu.html">メニュー / 料金</a>
+            <a href="staff.html">セラピスト紹介</a>
+            <a href="recruit.html">採用情報</a>
+            <a href="contact.html">お問い合わせ</a>
+        </div>
+        <form class="search-container" onsubmit="location.href = '../' + this.q.value + '.html'; return false;">
+            <input type="text" name="q" id="searchBox" placeholder="サイト内検索" required>
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>THERAPIST</h1>
+            <p>心を込めて、癒やしをお届けします</p>
+        </header>
+
+        <p class="intro-text">
+            当店のスタッフは全員が同じ内容の施術を提供できるよう、日々研鑽を積んでおります。<br>
+            ”上手い人がいる店”ではなく、”誰が担当しても安心できる店”を目指しています。
+        </p>
+
+        <div class="staff-item">
+            <div class="staff-photo-container">
+                <img src="../images/kanae.png" alt="佳苗">
+            </div>
+            <div class="staff-info">
+                <h2>中島　佳苗 (Nakajima Kanae)</h2>
+                <p class="staff-catch">「まどろみ」に来て良かったと思っていただけるよう、一生懸命ほぐします。</p>
+                <div class="staff-detail-box">
+                    <span class="label">セラピストになったきっかけ</span>
+                    <p>自分自身がかつてマッサージで救われた経験から、この道を志しました。</p>
+                    
+                    <span class="label">好きなマッサージ</span>
+                    <p>じっくりと時間をかけて心身を緩める、ロングコースの施術が得意です。</p>
+                    
+                    <p class="staff-comment">
+                        佳苗さんの施術は、まるで深い眠りに誘われるような安心感があります。（スタッフ・誠司）
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="staff-item">
+            <div class="staff-photo-container">
+                <img src="../images/seiji.png" alt="誠司">
+            </div>
+            <div class="staff-info">
+                <h2>横原　誠司 (Yokohara Seiji)</h2>
+                <p class="staff-catch">身体の芯まで届く、確かな技術をご提供いたします。</p>
+                <div class="staff-detail-box">
+                    <span class="label">セラピストになったきっかけ</span>
+                    <p>身体の仕組みを学ぶうちに、人の手でしか癒せない領域があると感じたためです。</p>
+                    
+                    <span class="label">好きなマッサージ</span>
+                    <p>お疲れの箇所を的確に捉える、強めの圧で行う揉みほぐしが好きです。</p>
+                    
+                    <p class="staff-comment">
+                        誠司さんは物静かですが、とても丁寧で信頼できるセラピストです。（店主・佳苗）
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="staff-item">
+    <div class="staff-photo-container">
+        <img src="../images/mitsuki.png" alt="美月">
+    </div>
+    <div class="staff-info">
+        <h2>上村　美月 (Uemura Mitsuki)</h2>
+        <p class="staff-catch">日々の喧騒を忘れ、穏やかな時間をお過ごしください。</p>
+        <div class="staff-detail-box">
+            <span class="label">セラピストになったきっかけ</span>
+            <p>
+                たくさんの人を笑顔にしたいという想いがありました。<br>
+                すこしでもお疲れの皆様に、癒やしの時間を提供したくて。<br>
+                けがれのない古民家の静寂の中で、指先に心を込め、<br>
+                ていねいな施術を日々、精一杯続けさせていただいております。
+            </p>
+            
+            <span class="label">好きなマッサージ</span>
+            <p>アロマの香りに包まれながら行う、リンパトリートメントが得意です。</p>
+            
+            <p class="staff-comment">
+                美月さんの明るい笑顔と優しいタッチは、多くのお客様に愛されています。（スタッフ・佳苗）
+            </p>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <footer class="footer">
+        <p>ほぐし処・まどろみ</p>
+        <p>&copy; 2026 ほぐし処・まどろみ</p>
+    </footer>
+
+</body>
+</html>

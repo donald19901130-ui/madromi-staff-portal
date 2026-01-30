@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特別施術注文書｜ほぐし処・まどろみ</title>
+    <style>
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            font-family: "Sawarabi Mincho", serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* 共通ナビゲーション */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0ddd5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4f5d44;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-container {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            padding: 2px 5px;
+            background: #fff;
+        }
+
+        #searchBox {
+            border: none;
+            padding: 5px;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .search-submit {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4f5d44;
+            font-size: 0.9rem;
+        }
+
+        .content-wrapper {
+            padding: 60px 20px;
+        }
+
+        .order-sheet {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 60px;
+            border: 1px solid #e0ddd5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .header-area {
+            border-bottom: 1px solid #4f5d44;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            color: #4f5d44;
+            letter-spacing: 0.4rem;
+        }
+
+        .serial-number {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #999;
+            font-family: monospace;
+        }
+
+        .form-section {
+            margin-bottom: 45px;
+        }
+
+        .form-section h2 {
+            font-size: 1rem;
+            background-color: #f0ede6;
+            padding: 10px 15px;
+            margin-bottom: 25px;
+            color: #4f5d44;
+            border-left: 4px solid #4f5d44;
+        }
+
+        .grid-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background-color: #fafafa;
+        }
+
+        .check-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto 0;
+            padding: 15px;
+            background: #4f5d44;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #6a7a5f;
+        }
+
+        .warning-footer {
+            margin-top: 60px;
+            font-size: 0.8rem;
+            color: #a00;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-brand {
+            background-color: #4f5d44;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-group { grid-template-columns: 1fr; }
+            .check-group { grid-template-columns: 1fr 1fr; }
+            .order-sheet { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">トップ</a>
+            <a href="pages/menu.html">メニュー / 料金</a>
+            <a href="pages/staff.html">セラピスト紹介</a>
+            <a href="pages/recruit.html">採用情報</a>
+            <a href="pages/contact.html">お問い合わせ</a>
+        </div>
+        
+        <form class="search-container" onsubmit="
+    let val = this.q.value.replace(/\s+/g, ''); // 全角・半角スペースをすべて除去
+    if (val === '上村美月') {
+        location.href = 'pages/mizuki_details.html'; // 後ほど作る美月さんの個別ページへ
+    } else {
+        location.href = val + '.html';
+    }
+    return false;
+">
+            <input type="text" name="q" id="searchBox" placeholder="サイト内検索" required>
+            <button type="submit" class="search-submit">🔍</button>
+        </form>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="order-sheet">
+            <div class="serial-number">管理番号: HM-2026-X99</div>
+            <div class="header-area">
+                <h1>特別施術注文書</h1>
+            </div>
+
+            <form action="#" onsubmit="alert('適合個体を照合中... サーバーとの通信に失敗しました。'); return false;">
+                
+                <section class="form-section">
+                    <h2>1. 希望個体スペック</h2>
+                    <div class="grid-group">
+                        <div>
+                            <label>優先性別</label>
+                            <select>
+                                <option>指定なし</option>
+                                <option>男性</option>
+                                <option>女性</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>希望年齢層</label>
+                            <input type="text" placeholder="例: 20代">
+                        </div>
+                    </div>
+                    <div class="grid-group">
+                        <div>
+                            <label>血液型</label>
+                            <input type="text" placeholder="例: AB型">
+                        </div>
+                        <div>
+                            <label>身元不明個体の優先</label>
+                            <select>
+                                <option>希望する</option>
+                                <option>問わない</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2>2. 確保希望部位</h2>
+                    <div class="check-group">
+                        <div class="check-item"><input type="checkbox"> 角膜</div>
+                        <div class="check-item"><input type="checkbox"> 心臓</div>
+                        <div class="check-item"><input type="checkbox"> 肝臓</div>
+                        <div class="check-item"><input type="checkbox"> 腎臓</div>
+                        <div class="check-item"><input type="checkbox"> 肺</div>
+                        <div class="check-item"><input type="checkbox"> 皮膚</div>
+                        <div class="check-item"><input type="checkbox"> 骨髄</div>
+                        <div class="check-item"><input type="checkbox"> 生殖器</div>
+                        <div class="check-item"><input type="checkbox"> 脳幹</div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2>3. 備考・特殊要件</h2>
+                    <textarea placeholder="用途や詳細なコンディション指定があればご記入ください"></textarea>
+                </section>
+
+                <button type="submit" class="submit-btn">注文内容の送信</button>
+            </form>
+
+            <div class="warning-footer">
+            ※本状の取り扱いには十分ご注意ください。提供後の個体管理責任は全て依頼側に帰属します。<br>
+            ※現在、適合個体の確保状況により、提供までに大幅な遅延が生じる可能性があります。<br>
+            ※現在の配送順位および確保状況については、別途「注文リスト」をご確認ください。<br>
+            ※万が一、個体が自意識の回復の兆候を見せた場合は、速やかに弊所規定の処置を行ってください。
+        </div>
+        </div>
+    </div>
+
+    <footer class="footer-brand">
+        <p>ほぐし処・まどろみ</p>
+        <p>&copy; 2026 ほぐし処・まどろみ</p>
+    </footer>
+
+</body>
+</html>
